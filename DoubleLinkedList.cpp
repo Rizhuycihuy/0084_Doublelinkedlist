@@ -28,8 +28,11 @@ class DoubleLinkedlist
             cin >> nim;
 
             Node *newNode =new Node();
+
             newNode->noMhs = nim;
 
+        if (START == NULL || nim <= START->noMhs)
+        {
             if (START != NULL)
             START->prev =newNode;
 
@@ -44,12 +47,16 @@ class DoubleLinkedlist
             current = current->next;
         }
 
-        if (current-->next != NULL && nim == current->next->noMhs)
+        if (current->next != NULL && nim == current->next->noMhs)
         {
             cout << "\nDuplicate roll number not allowed" << endl;
             return;
         }
 
-        
+        newNode->next = current->next;
+        newNode->prev = current;
+
+
 };
+
 
