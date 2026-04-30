@@ -12,5 +12,12 @@ class Node
 
 class DoubleLinkedlist
 {
-    private:
+  private:
+        Node *START;
+  
+  public:
+        DoubleLinkedlist()
+        {
+            START = NULL;
+        }
 };
