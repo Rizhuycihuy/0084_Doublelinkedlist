@@ -62,7 +62,7 @@ class DoubleLinkedlist
         current->next = newNode;
       }
 
-
+      
       void hapus()
       {
           if (START  == NULL)
@@ -103,6 +103,53 @@ class DoubleLinkedlist
           delete current;
           cout << "Record with roll number " << rollNo << "Deleted" << endl;
 
+      }
+
+      void traverse()
+      {
+          if (START == NULL)
+          {
+              cout << "\nList is empty" <<endl;
+              return;
+          }
+
+          Node *currentNode = START;
+
+          cout  << "\nRecords in ascending order of roll nummber are:\n";
+          int i = 0;
+          while (currentNode != NULL)
+          {
+              cout << i + 1 << ". " << currentNode->noMhs << " " <<endl;
+
+              currentNode = currentNode->next;
+              i++;
+
+          }
+      }
+
+      void retraverse()
+      {
+          if (START == NULL)
+          {
+              cout << "\nList is empty" << endl;
+              return;
+          }
+
+          Node *currentNode = START;
+          int i = 0;
+          while (currentNode->next != NULL)
+          {
+              currentNode = currentNode->next;
+              i++;
+          }
+          
+          cout << "\nRecords in ascending orser of roll number are:\n";
+          while (currentNode != NULL)
+          {
+              cout << i + 1 << ". " << currentNode->noMhs << " " << endl;
+              currentNode = currentNode->prev;
+              i--;
+          }
       }
 
 
