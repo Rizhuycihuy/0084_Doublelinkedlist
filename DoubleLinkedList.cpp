@@ -62,4 +62,49 @@ class DoubleLinkedlist
         current->next = newNode;
       }
 
-    };
+
+      void hapus()
+      {
+          if (START  == NULL)
+          {
+              cout << "\nlist is empty" << endl;
+              return;
+          }
+
+          cout << "\nEnter the roll number of the student whose record is to be deleted: ";
+          int rollNo;
+
+          Node *current = START;
+
+          while (current  != NULL && current->noMhs != rollNo)
+              current = current->next;
+          
+          if (current == NULL)
+          {
+              cout << "Record not found" << endl;
+              return;
+          }
+
+          if (current ==  START)
+          {
+              START = current->next;
+              if (START !=  NULL)
+                  START->prev = NULL;
+          }
+          else
+          {
+              current->prev->next = current->next;
+
+              if (current->next != NULL)
+                  current->next->prev = current->prev;
+
+          }
+
+          delete current;
+          cout << "Record with roll number " << rollNo << "Deleted" << endl;
+
+      }
+
+
+};
+
