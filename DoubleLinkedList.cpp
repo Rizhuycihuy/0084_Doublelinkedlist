@@ -10,3 +10,7 @@ class Node
         Node *prev;        
 };
 
+class DoubleLinkedlist
+{
+
+};
