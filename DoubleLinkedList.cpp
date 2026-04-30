@@ -20,4 +20,10 @@ class DoubleLinkedlist
         {
             START = NULL;
         }
+
+        void addNode()
+        {
+            
+        }
 };
+
